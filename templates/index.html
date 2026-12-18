@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبض‌بان | سامانه هوشمند تحلیل آریتمی</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg-main: #111827;
+            --bg-panel: #1f2937;
+            --bg-card: #0b1220;
+            --purple-main: #8b5cf6;
+            --purple-light: #c4b5fd;
+            --purple-soft: #a78bfa;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background:
+                radial-gradient(circle at 50% 0%, #31245a 0, transparent 34%),
+                var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(17, 24, 39, 0.82);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--purple-main), #6d28d9);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            box-shadow: 0 8px 24px #8b5cf640;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .status {
+            color: #c4b5fd;
+            background: #31245a;
+            border: 1px solid #6d4bc2;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 15px 45px;
+        }
+
+        .hero-label {
+            color: var(--purple-light);
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 5vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--purple-light);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            line-height: 2;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .ecg {
+            margin: 30px auto 0;
+            max-width: 550px;
+            height: 65px;
+            overflow: hidden;
+        }
+
+        .ecg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .ecg path {
+            stroke: var(--purple-light);
+            filter: drop-shadow(0 0 5px #a78bfa);
+        }
+
+        .panel {
+            background: rgba(31, 41, 55, 0.94);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 18px 50px #00000020;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            font-size: 19px;
+        }
+
+        .panel-heading p {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .sample-btn {
+            background: #31245a;
+            border: 1px solid #7654c5;
+            color: var(--purple-light);
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .sample-btn:hover {
+            background: #453078;
+            transform: translateY(-1px);
+        }
+
+        .section-title {
+            color: var(--purple-light);
+            font-size: 14px;
+            margin: 28px 0 17px;
+            padding-right: 12px;
+            border-right: 3px solid var(--purple-main);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field label {
+            display: block;
+            color: #d1d5db;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .field input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid #4b5563;
+            border-radius: 10px;
+            padding: 13px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            direction: ltr;
+            text-align: left;
+            transition: 0.2s ease;
+        }
+
+        .field input:focus {
+            border-color: var(--purple-soft);
+            box-shadow: 0 0 0 3px #8b5cf633;
+        }
+
+        .field input::placeholder {
+            color: #6b7280;
+        }
+
+        .field small {
+            display: block;
+            color: #c4b5fd;
+            font-size: 10px;
+            line-height: 1.9;
+            margin-top: 7px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #6d28d9, #8b5cf6, #a78bfa);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 9px 25px #8b5cf633;
+            transition: 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        .result {
+            border-radius: 16px;
+            padding: 22px;
+            margin-top: 25px;
+            background: #211a38;
+            border: 1px solid #7654c5;
+        }
+
+        .result h3 {
+            color: var(--purple-light);
+            margin-bottom: 12px;
+        }
+
+        .result p {
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .result strong {
+            color: #fff;
+        }
+
+        .notice,
+        .result-warning {
+            color: #fcdba5;
+            background: #382b24;
+            border: 1px solid #806044;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .notice {
+            margin-bottom: 30px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            padding: 25px 0 35px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .result-dashboard {
+            margin-top: 28px;
+            padding: 25px;
+            border-radius: 18px;
+            background: #211a38;
+            border: 1px solid #7654c5;
+            box-shadow: 0 12px 35px #00000020;
+        }
+
+        .result-dashboard h3 {
+            color: var(--purple-light);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .result-description {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+            line-height: 2;
+        }
+
+        .probability-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .probability-card {
+            padding: 20px;
+            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .probability-card span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .probability-card strong {
+            font-size: 28px;
+        }
+
+        .arrhythmia-card strong {
+            color: var(--purple-light);
+        }
+
+        .normal-card strong {
+            color: #93c5fd;
+        }
+
+        .chart-title {
+            margin: 25px 0 18px;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .bar-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .bar-background {
+            width: 100%;
+            height: 11px;
+            background: #374151;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .arrhythmia-bar {
+            background: linear-gradient(90deg, #6d28d9, #a78bfa);
+        }
+
+        .normal-bar {
+            background: linear-gradient(90deg, #2563eb, #93c5fd);
+        }
+
+        .model-info {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            background: #211a38;
+            border: 1px solid #59418e;
+        }
+
+        .model-info h3 {
+            color: var(--purple-light);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .model-info > p {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .model-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .model-item {
+            padding: 18px;
+            border-radius: 13px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .model-item span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .model-item strong {
+            color: var(--purple-light);
+            font-size: 19px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid,
+            .probability-cards,
+            .model-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .result-dashboard,
+            .model-info {
+                padding: 19px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="brand">
+            <div class="logo">♥</div>
+            <div>
+                <h2>نبض‌بان</h2>
+                <p>NABZBAN AI</p>
+            </div>
+        </div>
+
+        <div class="status">● سامانه آماده آزمایش</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-label">سامانه هوشمند تحلیل داده‌های قلبی</div>
+
+        <h1>
+            تحلیل هوشمند <span>آریتمی قلبی</span>
+        </h1>
+
+        <p>
+            با استفاده از الگوریتم یادگیری ماشین، اطلاعات ورودی را
+            بررسی کرده و پیش‌بینی مدل را در اختیار شما قرار می‌دهیم.
+        </p>
+
+        <div class="ecg">
+            <svg viewBox="0 0 550 65" preserveAspectRatio="none">
+                <path d="M0 34 L90 34 L110 34 L125 22 L140 48 L160 5 L180 58 L195 34 L280 34 L300 34 L315 22 L330 48 L350 5 L370 58 L385 34 L550 34"
+                    fill="none" stroke="#c4b5fd" stroke-width="2.5"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>اطلاعات بیمار</h2>
+                <p>مقادیر ویژگی‌های مورد استفاده مدل را وارد کنید.</p>
+            </div>
+
+            <button type="button" class="sample-btn" onclick="fillSample()">
+                ✦ پر کردن اطلاعات نمونه
+            </button>
+        </div>
+
+        <form method="POST" onsubmit="return validateFeatureRanges(this);">
+
+            <h3 class="section-title">اطلاعات سیگنال قلبی</h3>
+
+            <div class="form-grid">
+                {% set ranges = {
+                    'qt_interval': [350, 480],
+                    't_wave_inversion': [0, 1],
+                    'lf_hf_ratio': [0.5, 3],
+                    'p_wave_amplitude': [0.05, 0.3],
+                    'blood_pressure_dia': [0.000152, 1.827543],
+                    'st_elevation': [0.000012, 0.4]
+                } %}
+                {% for feature in features[:10] %}
+                <div class="field">
+                    <label>{{ labels[feature] }}</label>
+                    <input type="number" step="any" name="{{ feature }}"
+                        min="{{ ranges[feature][0] }}" max="{{ ranges[feature][1] }}"
+                        value="{{ values.get(feature, '') }}" required>
+                    <small>
+                        {% if feature == 'blood_pressure_dia' %}
+                            بازه مجاز در مقیاس دیتاست: 0.000152 تا 1.827543 (این مقدار برحسب mmHg نیست).
+                        {% else %}
+                            بازه مجاز: {{ ranges[feature][0] }} تا {{ ranges[feature][1] }}
+                        {% endif %}
+                    </small>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                تحلیل اطلاعات و پیش‌بینی آریتمی
+            </button>
+
+        </form>
+
+        
+<section class="model-info">
+    <h3>مشخصات مدل هوش مصنوعی</h3>
+    <p>اطلاعات فنی سامانه تشخیص آریتمی قلبی</p>
+
+    <div class="model-info-grid">
+        <div class="model-item">
+            <span>الگوریتم یادگیری ماشین</span>
+            <strong>Random Forest</strong>
+        </div>
+
+        <div class="model-item">
+            <span>تعداد ویژگی‌های ورودی</span>
+            <strong>۶ ویژگی</strong>
+        </div>
+
+        <div class="model-item">
+            <span>دقت مدل</span>
+            <strong>۷۸٫۲٪</strong>
+        </div>
+
+        <div class="model-item">
+            <span>تعداد رکوردهای دیتاست</span>
+            <strong>۵۰۰۰ رکورد</strong>
+        </div>
+    </div>
+</section>
+
+{% if result %}
+<div class="result-dashboard">
+
+    <h3>نتیجه تحلیل هوش مصنوعی</h3>
+
+    <p class="result-description">
+        نتیجه پیش‌بینی بر اساس اطلاعات واردشده توسط مدل یادگیری ماشین
+    </p>
+
+    <p style="color:#ffffff; margin-bottom:22px; line-height:2;">
+        {{ result }}
+    </p>
+
+    <div class="probability-cards">
+
+        <div class="probability-card arrhythmia-card">
+            <span>احتمال کلاس آریتمی</span>
+            <strong>{{ arrhythmia_probability }}٪</strong>
+        </div>
+
+        <div class="probability-card normal-card">
+            <span>احتمال کلاس بدون آریتمی</span>
+            <strong>{{ normal_probability }}٪</strong>
+        </div>
+
+    </div>
+
+    <h4 class="chart-title">مقایسه احتمال دو کلاس</h4>
+
+    <div class="bar-info">
+        <span>آریتمی</span>
+        <span>{{ arrhythmia_probability }}٪</span>
+    </div>
+
+    <div class="bar-background">
+        <div class="bar-fill arrhythmia-bar"
+             style="width: {{ arrhythmia_probability }}%;">
+        </div>
+    </div>
+
+    <div class="bar-info">
+        <span>بدون آریتمی</span>
+        <span>{{ normal_probability }}٪</span>
+    </div>
+
+    <div class="bar-background">
+        <div class="bar-fill normal-bar"
+             style="width: {{ normal_probability }}%;">
+        </div>
+    </div>
+
+    <div class="result-warning">
+        این نتیجه صرفاً پیش‌بینی یک مدل آموزشی است و ارزش تشخیص پزشکی ندارد.
+        برای بررسی وضعیت قلب باید به پزشک مراجعه شود.
+    </div>
+
+</div>
+{% endif %}
+
+
+    </section>
+
+    <div class="notice">
+        توجه: این سامانه صرفاً یک پروژه آموزشی و نمایشی است.
+        نتایج آن اعتبار تشخیصی پزشکی ندارند و نباید مبنای تصمیم‌گیری درمانی قرار گیرند.
+    </div>
+
+</main>
+
+<footer>
+    پروژه دانشگاهی هوش مصنوعی | سامانه نبض‌بان
+</footer>
+
+<script>
+    const sampleValues = {{ sample_values | tojson }};
+
+    function validateFeatureRanges(form) {
+        const fields = form.querySelectorAll('input[type="number"]');
+
+        for (const field of fields) {
+            if (field.value === '') {
+                continue;
+            }
+
+            const value = Number(field.value);
+            const min = Number(field.min);
+            const max = Number(field.max);
+
+            if (value < min || value > max) {
+                const label = field.closest('.field').querySelector('label').textContent;
+                alert(`مقدار «${label}» باید بین ${field.min} و ${field.max} باشد.`);
+                field.focus();
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function fillSample() {
+        for (const feature in sampleValues) {
+            const input = document.querySelector(`[name="${feature}"]`);
+
+            if (input) {
+                input.value = sampleValues[feature];
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
