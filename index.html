@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نبض‌بان | سامانه هوشمند تشخیص آریتمی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #10101c;
+      color: #f5f3ff;
+      line-height: 2;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 70px 22px;
+      text-align: center;
+    }
+    .logo {
+      font-size: 55px;
+      margin-bottom: 5px;
+    }
+    h1 { font-size: 38px; color: #b69aff; }
+    .subtitle { color: #c4bdd7; font-size: 18px; }
+    .card {
+      background: #1c1b2b;
+      border: 1px solid #39334e;
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 30px;
+      text-align: right;
+    }
+    .button {
+      display: inline-block;
+      margin: 25px 8px 0;
+      padding: 12px 25px;
+      border-radius: 12px;
+      background: #8961e8;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .button.secondary { background: #343047; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .feature {
+      background: #252337;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    footer {
+      color: #9992aa;
+      margin-top: 45px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">💜</div>
+    <h1>نبض‌بان | NABZBAN AI</h1>
+    <p class="subtitle">
+      سامانه هوشمند تحلیل و پیش‌بینی احتمال آریتمی قلبی
+    </p>
+
+    <a class="button" href="https://nabzban-ai-1.onrender.com/">
+      ورود به سامانه
+    </a>
+    <a class="button secondary"
+       href="https://github.com/mhosseinshaabani/NabzBan-AI">
+      مشاهده کدهای پروژه
+    </a>
+
+    <section class="card">
+      <h2>درباره پروژه</h2>
+      <p>
+        نبض‌بان یک پروژه آموزشی در حوزه هوش مصنوعی و یادگیری ماشین
+        است که با استفاده از الگوریتم Random Forest و داده‌های
+        مربوط به ویژگی‌های قلبی، احتمال وجود آریتمی را پیش‌بینی می‌کند.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>ویژگی‌های سامانه</h2>
+      <div class="features">
+        <div class="feature">🤖<br>مدل یادگیری ماشین</div>
+        <div class="feature">❤️<br>تحلیل ویژگی‌های قلبی</div>
+        <div class="feature">📊<br>نمایش احتمال پیش‌بینی</div>
+        <div class="feature">🌐<br>دسترسی آنلاین</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>فناوری‌های استفاده‌شده</h2>
+      <p>Python · Flask · Scikit-learn · HTML · CSS</p>
+      <p>الگوریتم: Random Forest Classifier</p>
+    </section>
+
+    <footer>
+      این پروژه صرفاً آموزشی و پژوهشی است و جایگزین تشخیص پزشک نیست.
+      <br>
+      NABZBAN AI
+    </footer>
+  </main>
+</body>
+</html>
